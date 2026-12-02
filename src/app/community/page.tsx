@@ -17,9 +17,12 @@ const academia: Collaborator[] = [
   { name: 'Stanford University', detail: 'Stanford, USA', url: 'https://www.stanford.edu/', logo: 'stanford-university' },
   { name: 'UCLA', detail: 'Los Angeles, USA', url: 'https://www.ucla.edu/', logo: 'ucla' },
   { name: 'University of Michigan', detail: 'Ann Arbor, USA', url: 'https://umich.edu/', logo: 'university-of-michigan' },
+  { name: 'University of Washington', detail: 'Seattle, USA', url: 'https://www.washington.edu/', logo: 'university-of-washington' },
   { name: 'University of Cambridge', detail: 'Cambridge, UK', url: 'https://www.cam.ac.uk/', logo: 'university-of-cambridge' },
+  { name: 'University College London', detail: 'London, UK', url: 'https://www.ucl.ac.uk/', logo: 'ucl' },
   { name: 'ETH Zurich', detail: 'Zurich, Switzerland', url: 'https://ethz.ch/en.html', logo: 'eth-zurich' },
   { name: 'UNIST', detail: 'Ulsan, Republic of Korea', url: 'https://www.unist.ac.kr/', logo: 'unist' },
+  { name: 'The University of Tokyo', detail: 'Tokyo, Japan', url: 'https://www.u-tokyo.ac.jp/en/', logo: 'university-of-tokyo' },
 ];
 
 const industry: Collaborator[] = [
