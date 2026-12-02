@@ -3,20 +3,17 @@
 import React, { useState, useEffect } from 'react';
 import { Menu } from 'lucide-react';
 
-interface SectionItem {
+export interface SectionItem {
   id: string;
   label: string;
 }
 
-const sections: SectionItem[] = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'about', label: 'About' },
-  { id: 'participate', label: 'Participate' },
-  { id: 'organizers', label: 'Organizers' },
-];
+interface FloatingSectionNavProps {
+  sections: SectionItem[];
+}
 
-export function FloatingSectionNav() {
-  const [activeSection, setActiveSection] = useState('overview');
+export function FloatingSectionNav({ sections }: FloatingSectionNavProps) {
+  const [activeSection, setActiveSection] = useState(sections[0]?.id ?? '');
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -43,7 +40,7 @@ export function FloatingSectionNav() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);

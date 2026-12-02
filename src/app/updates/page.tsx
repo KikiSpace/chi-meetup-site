@@ -1,9 +1,54 @@
 import React from 'react';
-import { Callout } from '@/components/Callout';
-import { Section } from '@/components/Section';
-import { Calendar } from 'lucide-react';
+import Link from 'next/link';
 
-const updates = [
+type Update = {
+  date: string;
+  title: string;
+  content: React.ReactNode;
+  type: 'announcement' | 'call';
+};
+
+const updates2027: Update[] = [
+  {
+    date: '2026-12-01',
+    title: 'Important Dates Announced',
+    content: (
+      <>
+        Position papers (2–4 pages, ACM single-column) and demo videos are due{' '}
+        <strong>February 11, 2027 (AoE)</strong>. Notifications of acceptance will be sent by{' '}
+        <strong>February 25, 2027</strong>, and the workshop registration deadline is{' '}
+        <strong>March 4, 2027</strong>. The workshop takes place at CHI 2027 in Pittsburgh (May 10–14,
+        2027; exact day TBA). See the{' '}
+        <Link href="/home#participate" className="underline underline-offset-2 hover:text-secondary">
+          call for participation
+        </Link>{' '}
+        for details.
+      </>
+    ),
+    type: 'announcement',
+  },
+  {
+    date: '2026-11-25',
+    title: 'Our Next Event: A Workshop at CHI 2027 in Pittsburgh',
+    content: (
+      <>
+        Building on our CHI 2026 meetup, we are hosting the workshop{' '}
+        <em>Creating Interfaces with Generative AI: A Research–Practice Exchange</em> at CHI 2027
+        (May 10–14, 2027, Pittsburgh, PA). The 160-minute in-person session brings HCI researchers,
+        practitioners, accessibility advocates, and tool designers together around three lenses:
+        agency and creativity, flow, and accessibility. The call for position papers and demo videos
+        is on the{' '}
+        <Link href="/home#participate" className="underline underline-offset-2 hover:text-secondary">
+          workshop page
+        </Link>
+        . Submission dates will be announced here.
+      </>
+    ),
+    type: 'announcement',
+  },
+];
+
+const updates2026: Update[] = [
     {
       date: "2026-01-15",
       title: "Call for Tool Demonstrations",
@@ -16,103 +61,90 @@ const updates = [
           contact us at{" "}
           <a
             href="mailto:chi.genai.prototyping@gmail.com"
-            className="font-medium underline underline-offset-4 hover:opacity-80"
+            className="underline underline-offset-2 hover:text-secondary"
           >
             chi.genai.prototyping@gmail.com
           </a>
           .
         </>
       ),
-      type: "call" as const,
+      type: "call",
     }, 
    {
     date: '2026-01-12',
     title: 'Website Launched & Registration Details',
     content: `We're excited to announce the launch of our meetup website! `,
-    type: 'announcement' as const,
+    type: 'announcement',
   },
   {
     date: '2025-11-30',
     title: 'Meetup Accepted at CHI 2026 Barcelona!',
     content: `Our meetup proposal "Generative Design and Vibe Coding: Rethinking The Design-Development Divide for UI Prototyping" has been accepted for CHI 2026 in Barcelona, Spain (April 13-17)! This 90-minute session will bring together researchers, practitioners, and tool builders to explore how AI is transforming prototyping. Expect tool demos, a 40-minute designathon, and reflective discussion using the Houde & Hill framework.`,
-    type: 'announcement' as const,
+    type: 'announcement',
   }
 ];
 
+const formatDate = (date: string) =>
+  new Date(`${date}T12:00:00`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+function UpdateList({ updates }: { updates: Update[] }) {
+  return (
+    <div className="space-y-10">
+      {updates.map((update) => (
+        <article key={update.date + update.title}>
+          <p className="text-sm text-secondary mb-2">
+            <time dateTime={update.date}>{formatDate(update.date)}</time>
+            {' · '}
+            {update.type === 'announcement' ? 'Announcement' : 'Call for Participation'}
+          </p>
+          <h2 className="text-xl font-semibold text-foreground leading-snug mb-3">{update.title}</h2>
+          <p className="text-foreground leading-relaxed">{update.content}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function SectionLabel({ children, href, linkText }: { children: React.ReactNode; href: string; linkText: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 flex-wrap mb-8">
+      <p className="text-xs font-semibold uppercase tracking-wider text-secondary">{children}</p>
+      <Link href={href} className="text-sm text-secondary underline underline-offset-2 hover:text-foreground">
+        {linkText}
+      </Link>
+    </div>
+  );
+}
+
 export default function UpdatesPage() {
   return (
-    <>
-      {/* Header */}
-      <Section className="bg-gradient-to-b from-surface/50 to-background !py-12 md:!py-20">
-        <div className="text-center">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Updates
-          </h1>
-          <p className="text-lg text-secondary max-w-2xl mx-auto">
-            Latest announcements, calls for participation, and meetup news.
-          </p>
-        </div>
-      </Section>
+    <div className="max-w-2xl mx-auto px-6 py-16">
+      <header className="text-center mb-10">
+        <p className="text-sm text-secondary mb-4">Announcements and news from our CHI events</p>
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Updates</h1>
+      </header>
 
-      {/* Updates Timeline */}
-      <Section>
-        <h2 className="font-serif text-3xl font-bold text-foreground mb-8">
-          Recent Updates
-        </h2>
+      <hr className="my-12 border-border" />
 
-        <div className="space-y-6">
-          {updates.map((update, index) => (
-            <Callout key={index}>
-              {/* Date & Type Badge */}
-              <div className="flex flex-wrap items-center gap-3 mb-3">
-                <div className="flex items-center gap-2 text-secondary text-sm">
-                  <Calendar size={16} />
-                  <time dateTime={update.date}>
-                    {new Date(update.date).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                  </time>
-                </div>
+      <section>
+        <SectionLabel href="/home" linkText="Workshop page">
+          CHI 2027 Workshop
+        </SectionLabel>
+        <UpdateList updates={updates2027} />
+      </section>
 
-                <span
-                  className={`
-                    px-3 py-1 rounded-full text-xs font-medium
-                    ${update.type === 'announcement'
-                      ? 'bg-accent/10 text-accent border border-accent/20'
-                      : 'bg-surface-elevated text-secondary border border-border'
-                    }
-                  `.trim()}
-                >
-                  {update.type === 'announcement' ? 'Announcement' : 'Call for Participation'}
-                </span>
-              </div>
+      <hr className="my-12 border-border" />
 
-              {/* Title */}
-              <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-3">
-                {update.title}
-              </h3>
-
-              {/* Content */}
-              <p className="text-foreground leading-relaxed whitespace-pre-line">
-                {update.content}
-              </p>
-            </Callout>
-          ))}
-        </div>
-      </Section>
-
-      {/* Archive Note */}
-      <Section className="bg-surface/30">
-        <div className="text-center">
-          <p className="text-secondary text-sm">
-            Showing {updates.length} most recent update{updates.length !== 1 ? 's' : ''}.
-            <br />
-            More updates will appear here as the event approaches.
-          </p>
-        </div>
-      </Section>
-    </>
+      <section>
+        <SectionLabel href="/chi2026" linkText="View archive">
+          CHI 2026 Meetup · Past event
+        </SectionLabel>
+        <UpdateList updates={updates2026} />
+      </section>
+    </div>
   );
 }
