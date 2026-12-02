@@ -89,7 +89,34 @@ const sections: SectionItem[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'about', label: 'About' },
   { id: 'recap', label: 'Recap' },
+  { id: 'gallery', label: 'Gallery' },
   { id: 'organizers', label: 'Organizers' },
+];
+
+const galleryPhoto = (file: string) => getAssetUrl(`images/chi2026-gallery/${file}`);
+
+const galleryVideos = [
+  {
+    src: getAssetUrl('videos/chi2026/recap.mp4'),
+    poster: galleryPhoto('recap-poster.jpg'),
+    caption: 'Meetup recap',
+  },
+  {
+    src: getAssetUrl('videos/chi2026/presentation.mp4'),
+    poster: galleryPhoto('presentation-poster.jpg'),
+    caption: 'Sharing designathon prototypes',
+  },
+];
+
+const galleryPhotos = [
+  { file: '02-photo.jpg', alt: 'Veronica Pimenova and Xinqi Zhang presenting the design brief: a first-time attendee is overwhelmed at a large conference; design something that helps them navigate and feel comfortable.' },
+  { file: '03-photo.jpg', alt: 'Xinqi Zhang presenting the shift from traditional design-to-development handoff to overlapping UI prototyping.' },
+  { file: '04-photo.jpg', alt: 'A packed room of attendees listening to the opening of the meetup.' },
+  { file: '05-photo.jpg', alt: 'The design sprint underway, with a timer on screen and participants working on laptops.' },
+  { file: '07-photo.jpg', alt: 'Organizers chatting with participants at the front of the room during the design sprint.' },
+  { file: '06-photo.jpg', alt: 'View from the back of the room as participants prototype during the live design sprint.' },
+  { file: '08-photo.jpg', alt: 'Student volunteers and an organizer running the session from the A/V desk.' },
+  { file: '09-photo.jpg', alt: 'Participants prototyping with generative AI tools on their laptops during the sprint.' },
 ];
 
 export default function Chi2026ArchivePage() {
@@ -416,7 +443,71 @@ export default function Chi2026ArchivePage() {
           </div>
         </FullScreenSection>
 
-        {/* Section 4: Organizers */}
+        {/* Section 4: Gallery */}
+        <FullScreenSection id="gallery" variant="default" align="start">
+          <div>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4 text-center">
+              Gallery
+            </h2>
+            <p className="text-lg text-secondary mb-12 text-center max-w-2xl mx-auto">
+              Moments from our designathon meetup at CHI 2026 in Barcelona.
+            </p>
+
+            <figure className="mb-10">
+              <a href={galleryPhoto('01-group-photo.jpg')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={galleryPhoto('01-group-photo.jpg')}
+                  alt="Group photo of the CHI 2026 meetup participants and organizers."
+                  width={2000}
+                  height={1109}
+                  loading="lazy"
+                  className="w-full h-auto rounded-lg"
+                />
+              </a>
+              <figcaption className="text-sm text-secondary text-center mt-3">
+                Participants and organizers of the CHI 2026 meetup
+              </figcaption>
+            </figure>
+
+            <div className="grid gap-6 sm:grid-cols-2 mb-10">
+              {galleryVideos.map((video) => (
+                <figure key={video.src}>
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={video.poster}
+                    className="w-full max-h-[70vh] rounded-lg bg-foreground object-contain"
+                  >
+                    <source src={video.src} type="video/mp4" />
+                  </video>
+                  <figcaption className="text-sm text-secondary text-center mt-3">{video.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 pb-12">
+              {galleryPhotos.map((photo) => (
+                <a
+                  key={photo.file}
+                  href={galleryPhoto(photo.file)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block mb-4 break-inside-avoid"
+                >
+                  <img
+                    src={galleryPhoto(photo.file)}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="w-full h-auto rounded-lg hover:opacity-90 transition-opacity"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </FullScreenSection>
+
+        {/* Section 5: Organizers */}
         <FullScreenSection id="organizers" variant="default" align="start">
           <div>
             <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4 text-center">

@@ -9,6 +9,7 @@ import { getAssetUrl } from '@/lib/constants';
 const navItems = [
   { label: 'Workshop', href: '/home' },
   { label: 'Updates', href: '/updates' },
+  { label: 'Community', href: '/community' },
   { label: 'Past: CHI 2026', href: '/chi2026' },
 ];
 

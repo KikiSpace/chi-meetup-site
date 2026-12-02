@@ -49,6 +49,37 @@ const updates2027: Update[] = [
 ];
 
 const updates2026: Update[] = [
+  {
+    date: '2026-03-24',
+    title: 'Demo Presenters Join the Designathon: Prompt & Code Reviews',
+    content: (
+      <>
+        We&rsquo;re excited to welcome Bhada Yun and Dana Feng from ETH Zurich, who will give a short
+        demo of their prototype for <strong>PCRs (&ldquo;prompt &amp; code reviews&rdquo;)</strong> in the
+        vibe coding process. The demo implements the practice proposed in their{' '}
+        <a
+          href="https://programs.sigchi.org/chi/2026/program/content/222340"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-secondary"
+        >
+          CHI &rsquo;26 paper
+        </a>
+        , which advocates integrating prompt reviews into the classic code review pipeline. Explore the
+        project at{' '}
+        <a
+          href="https://pcr.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-secondary"
+        >
+          pcr.dev
+        </a>
+        .
+      </>
+    ),
+    type: 'announcement',
+  },
     {
       date: "2026-01-15",
       title: "Call for Tool Demonstrations",

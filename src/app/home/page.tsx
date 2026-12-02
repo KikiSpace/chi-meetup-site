@@ -396,6 +396,10 @@ export default function HomePage() {
           design–development divide for UI prototyping.{' '}
           <Link href="/chi2026" className={link}>
             View the CHI 2026 meetup page
+          </Link>{' '}
+          or{' '}
+          <Link href="/chi2026#gallery" className={link}>
+            browse the photo gallery
           </Link>
           .
         </p>
