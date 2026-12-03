@@ -210,6 +210,11 @@ export default function HomePage() {
               <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
                 {CONTACT_EMAIL}
               </a>
+              . For event information and activities, join our{' '}
+              <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                community Discord
+                <NewTabHint />
+              </a>
               .
             </p>
             <a
@@ -227,6 +232,11 @@ export default function HomePage() {
             Submission details will be posted here. Questions? Contact us at{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
               {CONTACT_EMAIL}
+            </a>
+            . For event information and activities, join our{' '}
+            <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={link}>
+              community Discord
+              <NewTabHint />
             </a>
             .
           </p>
