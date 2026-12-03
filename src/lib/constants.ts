@@ -3,6 +3,10 @@
 // CHI 2027 workshop submission form (Google Form).
 // Paste the form's share link here (Send → link icon, e.g. https://forms.gle/xxxx).
 // While this is empty, the site shows "Submissions Opening Soon" instead of a submit button.
+// Community Discord invite. Use an invite set to never expire
+// (Discord: Invite People → Edit invite link → Expire after: Never).
+export const DISCORD_INVITE_URL = 'https://discord.gg/53EYSBjBn';
+
 export const SUBMISSION_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf6tTJcgiASJ6WwhF2f4hrZE0kw4nJg7Pqi9ZxqnP8jnPTQ9A/viewform';
 
 // Survey open date: February 5, 2026 at midnight Singapore time (UTC+8)

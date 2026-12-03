@@ -4,7 +4,7 @@ import { OrganizerRow, type OrganizerRowProps } from '@/components/OrganizerRow'
 import { SideSectionNav, type SideSection } from '@/components/SideSectionNav';
 import { ProposalLink } from '@/components/ProposalLink';
 import { NewTabHint } from '@/components/NewTabHint';
-import { getAssetUrl, SUBMISSION_FORM_URL } from '@/lib/constants';
+import { getAssetUrl, SUBMISSION_FORM_URL, DISCORD_INVITE_URL } from '@/lib/constants';
 
 const CONTACT_EMAIL = 'chi.genai.prototyping@gmail.com';
 const PROPOSAL_PDF = getAssetUrl('papers/chi27-genui-workshop-proposal.pdf');
@@ -382,6 +382,11 @@ export default function HomePage() {
           For questions about the workshop, email{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
             {CONTACT_EMAIL}
+          </a>
+          . For event information and activities, join our{' '}
+          <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className={link}>
+            community Discord
+            <NewTabHint />
           </a>
           .
         </p>

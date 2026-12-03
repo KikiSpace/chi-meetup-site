@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getAssetUrl } from '@/lib/constants';
+import { getAssetUrl, DISCORD_INVITE_URL } from '@/lib/constants';
 import { NewTabHint } from '@/components/NewTabHint';
 
 export const metadata: Metadata = {
@@ -113,6 +113,13 @@ export default function CommunityPage() {
           </a>
           .
         </p>
+        <p className={p}>
+          For event information and activities, join our community on Discord.
+        </p>
+        <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90">
+          Join our Discord
+          <NewTabHint />
+        </a>
       </section>
     </div>
   );
