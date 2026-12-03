@@ -158,10 +158,15 @@ export default function HomePage() {
         <h3 className={titleClass}>{SUBMISSION_FORM_URL ? 'Submit Your Work' : 'Submissions Opening Soon'}</h3>
         <p className={p}>
           We invite HCI researchers, industry practitioners, designers, developers, accessibility
-          advocates, and GenUI tool users to participate. We particularly welcome perspectives related to
-          the workshop’s three lenses (Agency and Creativity, Flow, and Accessibility) as well as other
-          emerging challenges in GenUI research and practice.
+          advocates, and GenUI tool users to participate. We welcome a broad range of perspectives on
+          creating interfaces with generative AI, including, but not limited to:
         </p>
+        <ul className={list}>
+          <li>Agency and creativity, flow, and accessibility in GenUI (the workshop’s three lenses)</li>
+          <li>Challenges in applying HCI knowledge to commercial GenUI tools</li>
+          <li>Experiences and insights from applying current GenUI tools in design and development practice</li>
+          <li>Other emerging challenges and opportunities in GenUI research and practice</li>
+        </ul>
 
         <h4 className={subClass}>Submission formats:</h4>
         <ul className={list}>
@@ -311,6 +316,13 @@ export default function HomePage() {
             supporting the experiences of people who create and use GenUI, particularly around agency,
             flow, and accessibility?
           </em>
+        </p>
+        <p className={p}>
+          These lenses frame our discussions, but submissions are not limited to them. See the{' '}
+          <a href="#participate" className={link}>
+            call for participation
+          </a>{' '}
+          for the full range of topics we welcome.
         </p>
       </section>
 
