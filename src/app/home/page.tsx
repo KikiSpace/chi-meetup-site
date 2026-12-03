@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { OrganizerRow, type OrganizerRowProps } from '@/components/OrganizerRow';
 import { SideSectionNav, type SideSection } from '@/components/SideSectionNav';
 import { ProposalLink } from '@/components/ProposalLink';
+import { NewTabHint } from '@/components/NewTabHint';
 import { getAssetUrl, SUBMISSION_FORM_URL } from '@/lib/constants';
 
 const CONTACT_EMAIL = 'chi.genai.prototyping@gmail.com';
@@ -96,12 +97,13 @@ const organizers: OrganizerRowProps[] = [
   },
 ];
 
+/** Small uppercase section label; it is the section's h2 for screen-reader navigation. */
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-wider text-secondary mb-3">{children}</p>;
+  return <h2 className="text-xs font-semibold uppercase tracking-wider text-secondary mb-3">{children}</h2>;
 }
 
-const h1 = 'text-2xl md:text-3xl font-semibold text-foreground leading-snug mb-6';
-const h2 = 'text-lg font-semibold text-foreground mt-10 mb-3';
+const titleClass = 'text-2xl md:text-3xl font-semibold text-foreground leading-snug mb-6';
+const subClass = 'text-lg font-semibold text-foreground mt-10 mb-3';
 const p = 'text-foreground leading-relaxed mb-4';
 const list = 'list-disc pl-6 space-y-2 text-foreground leading-relaxed mb-4';
 const link = 'underline underline-offset-2 hover:text-secondary';
@@ -153,7 +155,7 @@ export default function HomePage() {
       {/* Call for participation */}
       <section id="participate" className="scroll-mt-20">
         <Label>Call for Participation</Label>
-        <h1 className={h1}>{SUBMISSION_FORM_URL ? 'Submit Your Work' : 'Submissions Opening Soon'}</h1>
+        <h3 className={titleClass}>{SUBMISSION_FORM_URL ? 'Submit Your Work' : 'Submissions Opening Soon'}</h3>
         <p className={p}>
           We invite HCI researchers, industry practitioners, designers, developers, accessibility
           advocates, and GenUI tool users to participate. We particularly welcome perspectives related to
@@ -161,7 +163,7 @@ export default function HomePage() {
           emerging challenges in GenUI research and practice.
         </p>
 
-        <h2 className={h2}>Submission formats:</h2>
+        <h4 className={subClass}>Submission formats:</h4>
         <ul className={list}>
           <li>
             A <strong>2–4 page position paper</strong> (excluding references, ACM single-column format), or
@@ -179,7 +181,7 @@ export default function HomePage() {
           and attend the workshop in person.
         </p>
 
-        <h2 className={h2}>Important dates:</h2>
+        <h4 className={subClass}>Important dates:</h4>
         <ul className={list}>
           <li>
             <strong>Paper submission deadline:</strong> February 11, 2027 (AoE)
@@ -192,6 +194,7 @@ export default function HomePage() {
             through{' '}
             <a href="https://chi2027.acm.org/" target="_blank" rel="noopener noreferrer" className={link}>
               CHI 2027 registration
+              <NewTabHint />
             </a>
             .
           </li>
@@ -216,6 +219,7 @@ export default function HomePage() {
               className="inline-block mt-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90"
             >
               Open the submission form
+              <NewTabHint />
             </a>
           </>
         ) : (
@@ -234,7 +238,7 @@ export default function HomePage() {
       {/* Motivation */}
       <section id="about" className="scroll-mt-20">
         <Label>About</Label>
-        <h1 className={h1}>Motivation</h1>
+        <h3 className={titleClass}>Motivation</h3>
         <figure className="mb-8">
           <img
             src={getAssetUrl('images/chi2027-genui-teaser.webp')}
@@ -265,7 +269,7 @@ export default function HomePage() {
           theories and empirical findings to inform concrete design decisions.
         </p>
 
-        <h2 className={h2}>Agency and Creativity</h2>
+        <h4 className={subClass}>Agency and Creativity</h4>
         <p className={p}>
           Grounded in Self-Determination Theory, we ask:{' '}
           <em>
@@ -274,7 +278,7 @@ export default function HomePage() {
           </em>
         </p>
 
-        <h2 className={h2}>Flow</h2>
+        <h4 className={subClass}>Flow</h4>
         <p className={p}>
           Through the lens of Flow Theory, we ask:{' '}
           <em>
@@ -283,14 +287,14 @@ export default function HomePage() {
           </em>
         </p>
 
-        <h2 className={h2}>Accessibility</h2>
+        <h4 className={subClass}>Accessibility</h4>
         <p className={p}>
           Grounded in the Social Model of Disability, we explore how tools can shift from post-hoc fixes
           toward accessibility awareness, through dynamically adapted, personalized interfaces that make
           accessibility the default for diverse user populations.
         </p>
 
-        <h2 className={h2}>Guiding question</h2>
+        <h4 className={subClass}>Guiding question</h4>
         <p className={p}>
           <em>
             What gaps exist between emerging GenUI practices and HCI research in understanding and
@@ -311,7 +315,7 @@ export default function HomePage() {
           in an accessible Google Doc supporting verbal, text-based, written, and silent contributions.
         </p>
 
-        <h1 className={`${h1} mt-10`}>Session 1: Defining the GenUI Gap</h1>
+        <h3 className={`${titleClass} mt-10`}>Session 1: Defining the GenUI Gap</h3>
         <ul className={list}>
           <li>
             <strong>Short presentation (10 min):</strong> introducing the three theoretical lenses and the
@@ -331,7 +335,7 @@ export default function HomePage() {
           </li>
         </ul>
 
-        <h1 className={`${h1} mt-10`}>Session 2: Mini Panel and Design Recommendations</h1>
+        <h3 className={`${titleClass} mt-10`}>Session 2: Mini Panel and Design Recommendations</h3>
         <ul className={list}>
           <li>
             <strong>Industry–academia mini panel (35 min):</strong> challenges in applying HCI knowledge to
@@ -373,7 +377,7 @@ export default function HomePage() {
 
       {/* Contact */}
       <section id="contact" className="scroll-mt-20">
-        <h1 className={h1}>Contact Us</h1>
+        <h2 className={titleClass}>Contact Us</h2>
         <p className={p}>
           For questions about the workshop, email{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
@@ -388,9 +392,9 @@ export default function HomePage() {
       {/* Archive */}
       <section id="archive" className="scroll-mt-20">
         <Label>Archive</Label>
-        <h2 className="text-lg font-semibold text-foreground mb-3">
+        <h3 className="text-lg font-semibold text-foreground mb-3">
           CHI 2026 Meetup: Generative Design &amp; Vibe Coding
-        </h2>
+        </h3>
         <p className={p}>
           Our previous event, a designathon meetup at CHI 2026 in Barcelona on rethinking the
           design–development divide for UI prototyping.{' '}

@@ -30,7 +30,7 @@ export function Nav() {
     `.trim();
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+    <nav aria-label="Main" className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo + Subtitle */}
@@ -56,7 +56,12 @@ export function Nav() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className={linkClass(pathname === item.href)}>
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className={linkClass(pathname === item.href)}
+              >
                 {item.label}
               </Link>
             ))}
@@ -68,6 +73,7 @@ export function Nav() {
             className="md:hidden p-2 text-foreground hover:bg-surface rounded-lg transition-colors"
             aria-label="Toggle menu"
             aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -75,12 +81,13 @@ export function Nav() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 space-y-1">
+          <div id="mobile-menu" className="md:hidden py-4 space-y-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 className={linkClass(pathname === item.href, true)}
               >
                 {item.label}

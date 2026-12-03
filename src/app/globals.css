@@ -10,6 +10,8 @@
   --border: #e8e6e2;
   --accent: #d4a574;
   --accent-hover: #c09464;
+  /* Accent hue dark enough for text (≈5.6:1 on --background) */
+  --accent-text: #8a5a24;
 }
 
 @theme inline {
@@ -21,6 +23,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;

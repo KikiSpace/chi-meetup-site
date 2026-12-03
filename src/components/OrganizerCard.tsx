@@ -27,7 +27,7 @@ export function OrganizerCard({ name, role, affiliation, email, photo, bio }: Or
               {photo ? (
                 <img
                   src={photo}
-                  alt={`${name} profile photo`}
+                  alt=""
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {
@@ -46,7 +46,7 @@ export function OrganizerCard({ name, role, affiliation, email, photo, bio }: Or
                 className="w-24 h-24 md:w-32 md:h-32 rounded-lg bg-surface border-2 border-border flex items-center justify-center group-hover:border-accent/30 transition-all"
                 style={{ display: photo ? 'none' : 'flex' }}
               >
-                <span className="text-2xl md:text-3xl font-serif text-accent">{initials}</span>
+                <span className="text-2xl md:text-3xl font-serif text-accent-text">{initials}</span>
               </div>
             </div>
           </div>

@@ -22,9 +22,10 @@ export function ProposalLink({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
+        aria-haspopup="dialog"
         className="text-secondary underline underline-offset-2 hover:text-foreground"
       >
-        {label} →
+        {label} <span aria-hidden="true">→</span>
       </button>
       <PdfModal isOpen={isOpen} onClose={() => setIsOpen(false)} pdfUrl={pdfUrl} title={title} />
     </>

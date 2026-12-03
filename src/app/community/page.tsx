@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getAssetUrl } from '@/lib/constants';
+import { NewTabHint } from '@/components/NewTabHint';
 
 export const metadata: Metadata = {
   title: 'Community · Creating Interfaces with Generative AI',
@@ -37,7 +38,7 @@ const p = 'text-foreground leading-relaxed mb-4';
 const link = 'underline underline-offset-2 hover:text-secondary';
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-wider text-secondary mb-6">{children}</p>;
+  return <h2 className="text-xs font-semibold uppercase tracking-wider text-secondary mb-6">{children}</h2>;
 }
 
 function CollaboratorList({ items }: { items: Collaborator[] }) {
@@ -57,6 +58,7 @@ function CollaboratorList({ items }: { items: Collaborator[] }) {
             <span className="min-w-0">
               <span className="block font-semibold text-foreground group-hover:text-secondary">{name}</span>
               <span className="block text-sm text-secondary mt-0.5">{detail}</span>
+              <NewTabHint />
             </span>
           </a>
         </li>

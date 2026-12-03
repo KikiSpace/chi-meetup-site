@@ -8,6 +8,7 @@ import { OrganizerCard } from '@/components/OrganizerCard';
 import { KeyQuestionsPopover } from '@/components/KeyQuestionsPopover';
 import { PdfModal } from '@/components/PdfModal';
 import { getAssetUrl } from '@/lib/constants';
+import { NewTabHint } from '@/components/NewTabHint';
 import { Archive, ArrowRight, ChevronDown } from 'lucide-react';
 
 const organizers = [
@@ -208,7 +209,7 @@ export default function Chi2026ArchivePage() {
                 <span className="underline decoration-1 underline-offset-4 group-hover:decoration-accent">
                   Read our Meetup Proposal
                 </span>
-                <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+                <span aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform">→</span>
               </button>
 
               {/* Archive notice */}
@@ -230,7 +231,7 @@ export default function Chi2026ArchivePage() {
             {/* Scroll Helper - Pinned at bottom */}
             <button
               onClick={scrollToAbout}
-              className="absolute left-1/2 -translate-x-1/2 z-50 inline-flex flex-col items-center gap-2 text-sm text-secondary/60 hover:text-secondary transition-colors group"
+              className="absolute left-1/2 -translate-x-1/2 z-50 inline-flex flex-col items-center gap-2 text-sm text-secondary hover:text-foreground transition-colors group"
               style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }}
               aria-label="Scroll to About section"
             >
@@ -274,9 +275,9 @@ export default function Chi2026ArchivePage() {
             {/* 90-Minute Format - Vertical Timeline */}
             <div className="max-w-3xl mx-auto pb-24">
               <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
-                <h3 className="font-semibold text-2xl text-foreground">
+                <h2 className="font-semibold text-2xl text-foreground">
                   The 90-Minute Designathon Format
-                </h3>
+                </h2>
                 <KeyQuestionsPopover />
               </div>
 
@@ -300,7 +301,7 @@ export default function Chi2026ArchivePage() {
                     <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-background border-2 border-border" aria-hidden="true" />
 
                     <div className="flex items-baseline justify-between mb-2 flex-wrap gap-2">
-                      <h4 className="font-semibold text-lg text-foreground">Introduction</h4>
+                      <h3 className="font-semibold text-lg text-foreground">Introduction</h3>
                       <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-surface border border-border text-secondary">
                         10 min
                       </span>
@@ -322,7 +323,7 @@ export default function Chi2026ArchivePage() {
                     <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-background border-2 border-border" aria-hidden="true" />
 
                     <div className="flex items-baseline justify-between mb-2 flex-wrap gap-2">
-                      <h4 className="font-semibold text-lg text-foreground">Tool Demos</h4>
+                      <h3 className="font-semibold text-lg text-foreground">Tool Demos</h3>
                       <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-surface border border-border text-secondary">
                         15 min
                       </span>
@@ -344,8 +345,8 @@ export default function Chi2026ArchivePage() {
                     <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-accent border-2 border-accent" aria-hidden="true" />
 
                     <div className="flex items-baseline justify-between mb-2 flex-wrap gap-2">
-                      <h4 className="font-semibold text-lg text-accent">Designathon</h4>
-                      <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-accent/10 border border-accent/20 text-accent">
+                      <h3 className="font-semibold text-lg text-accent-text">Designathon</h3>
+                      <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-accent/10 border border-accent/20 text-accent-text">
                         40 min
                       </span>
                     </div>
@@ -366,7 +367,7 @@ export default function Chi2026ArchivePage() {
                     <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-background border-2 border-border" aria-hidden="true" />
 
                     <div className="flex items-baseline justify-between mb-2 flex-wrap gap-2">
-                      <h4 className="font-semibold text-lg text-foreground">Group Reflection</h4>
+                      <h3 className="font-semibold text-lg text-foreground">Group Reflection</h3>
                       <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-surface border border-border text-secondary">
                         20 min
                       </span>
@@ -388,7 +389,7 @@ export default function Chi2026ArchivePage() {
                     <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-background border-2 border-border" aria-hidden="true" />
 
                     <div className="flex items-baseline justify-between mb-2 flex-wrap gap-2">
-                      <h4 className="font-semibold text-lg text-foreground">Closing</h4>
+                      <h3 className="font-semibold text-lg text-foreground">Closing</h3>
                       <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-surface border border-border text-secondary">
                         5 min
                       </span>
@@ -408,9 +409,9 @@ export default function Chi2026ArchivePage() {
         <FullScreenSection id="recap" variant="surface" align="start">
           <div className="max-w-2xl mx-auto text-center">
             <div className="inline-block mb-8">
-              <p className="text-xl md:text-2xl font-semibold text-foreground px-6 py-3 rounded-full bg-accent/10 border border-accent/20">
+              <h2 className="text-xl md:text-2xl font-semibold text-foreground px-6 py-3 rounded-full bg-accent/10 border border-accent/20">
                 Thank you, Barcelona
-              </p>
+              </h2>
             </div>
 
             <p className="text-lg md:text-xl text-foreground leading-relaxed mb-8">
@@ -463,6 +464,7 @@ export default function Chi2026ArchivePage() {
                   loading="lazy"
                   className="w-full h-auto rounded-lg"
                 />
+                <NewTabHint />
               </a>
               <figcaption className="text-sm text-secondary text-center mt-3">
                 Participants and organizers of the CHI 2026 meetup
@@ -473,6 +475,7 @@ export default function Chi2026ArchivePage() {
               {galleryVideos.map((video) => (
                 <figure key={video.src}>
                   <video
+                    aria-label={video.caption}
                     controls
                     playsInline
                     preload="none"
@@ -501,6 +504,7 @@ export default function Chi2026ArchivePage() {
                     loading="lazy"
                     className="w-full h-auto rounded-lg hover:opacity-90 transition-opacity"
                   />
+                  <NewTabHint />
                 </a>
               ))}
             </div>

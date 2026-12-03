@@ -1,5 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+import { NewTabHint } from '@/components/NewTabHint';
+
+export const metadata: Metadata = {
+  title: 'Updates · Creating Interfaces with Generative AI',
+  description: 'Announcements and news from our CHI 2027 workshop and CHI 2026 meetup.',
+};
 
 type Update = {
   date: string;
@@ -64,6 +71,7 @@ const updates2026: Update[] = [
           className="underline underline-offset-2 hover:text-secondary"
         >
           CHI &rsquo;26 paper
+          <NewTabHint />
         </a>
         , which advocates integrating prompt reviews into the classic code review pipeline. Explore the
         project at{' '}
@@ -74,6 +82,7 @@ const updates2026: Update[] = [
           className="underline underline-offset-2 hover:text-secondary"
         >
           pcr.dev
+          <NewTabHint />
         </a>
         .
       </>
@@ -132,7 +141,7 @@ function UpdateList({ updates }: { updates: Update[] }) {
             {' · '}
             {update.type === 'announcement' ? 'Announcement' : 'Call for Participation'}
           </p>
-          <h2 className="text-xl font-semibold text-foreground leading-snug mb-3">{update.title}</h2>
+          <h3 className="text-xl font-semibold text-foreground leading-snug mb-3">{update.title}</h3>
           <p className="text-foreground leading-relaxed">{update.content}</p>
         </article>
       ))}
@@ -143,7 +152,7 @@ function UpdateList({ updates }: { updates: Update[] }) {
 function SectionLabel({ children, href, linkText }: { children: React.ReactNode; href: string; linkText: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 flex-wrap mb-8">
-      <p className="text-xs font-semibold uppercase tracking-wider text-secondary">{children}</p>
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-secondary">{children}</h2>
       <Link href={href} className="text-sm text-secondary underline underline-offset-2 hover:text-foreground">
         {linkText}
       </Link>

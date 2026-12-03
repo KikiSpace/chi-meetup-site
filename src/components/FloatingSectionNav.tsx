@@ -84,7 +84,7 @@ export function FloatingSectionNav({ sections }: FloatingSectionNavProps) {
                       ? 'opacity-100 translate-x-0'
                       : 'opacity-0 translate-x-2 pointer-events-none'
                     }
-                    ${isActive ? 'text-accent' : 'text-secondary'}
+                    ${isActive ? 'text-accent-text' : 'text-secondary'}
                   `.trim()}
                 >
                   {section.label}
@@ -121,7 +121,7 @@ export function FloatingSectionNav({ sections }: FloatingSectionNavProps) {
                       w-full px-4 py-3 text-left text-sm font-medium
                       transition-colors border-b border-border last:border-b-0
                       ${isActive
-                        ? 'bg-surface text-accent'
+                        ? 'bg-surface text-accent-text'
                         : 'text-foreground hover:bg-surface/50'
                       }
                     `.trim()}

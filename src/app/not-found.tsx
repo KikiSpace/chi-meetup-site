@@ -17,7 +17,7 @@ export default function NotFound() {
           href="/home"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-background font-medium hover:bg-accent-hover transition-colors"
         >
-          ← Back to Home
+          <span aria-hidden="true">←</span> Back to Home
         </Link>
       </div>
     </div>

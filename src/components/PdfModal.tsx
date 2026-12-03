@@ -149,7 +149,7 @@ export function PdfModal({ isOpen, onClose, pdfUrl, title = 'Document' }: PdfMod
                 href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline"
+                className="text-accent-text hover:underline"
               >
                 Click here to open the PDF in a new tab.
               </a>
