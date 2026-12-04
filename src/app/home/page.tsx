@@ -84,7 +84,7 @@ const organizers: OrganizerRowProps[] = [
     name: 'Yotam Sechayk',
     affiliation: 'The University of Tokyo',
     photo: organizerPhoto('yotam-sechayk'),
-    homepage: 'https://tomfluff.github.io/',
+    homepage: 'https://sechayk.com',
     bio: 'PhD candidate at The University of Tokyo working in HCI, accessibility, and AI. His research focuses on accessibility for low-vision people, including systems that help users make better use of their residual vision to access charts, videos, and everyday visual content. He brings lived experience as a low-vision user.',
   },
   {
